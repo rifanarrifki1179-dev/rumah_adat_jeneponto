@@ -1,0 +1,556 @@
+﻿<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aspek Matematika dalam Rumah Adat Jeneponto</title>
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pannellum@2.5.6/build/pannellum.css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" id="MathJax-script" async></script>
+
+  <style>
+    @keyframes pageEnter {
+      from {
+        opacity: 0;
+        transform: translateY(35px) scale(0.98);
+        filter: blur(3px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        filter: blur(0);
+      }
+    }
+
+    @keyframes pageLeave {
+      from {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        filter: blur(0);
+      }
+
+      to {
+        opacity: 0;
+        transform: translateY(-35px) scale(0.98);
+        filter: blur(3px);
+      }
+    }
+
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(24px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes softZoom {
+      from {
+        opacity: 0;
+        transform: scale(0.98);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    .page-transition {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      animation: pageEnter 650ms ease both;
+    }
+
+    .page-transition.is-leaving {
+      animation: pageLeave 450ms ease both;
+    }
+
+    .page-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(24, 24, 27, 0);
+      pointer-events: none;
+      transition: background 450ms ease;
+      z-index: 9999;
+    }
+
+    .page-overlay.is-active {
+      background: rgba(24, 24, 27, 0.08);
+    }
+
+    header {
+      animation: fadeSlideUp 650ms ease both;
+    }
+
+    main {
+      animation: fadeSlideUp 850ms ease both;
+      animation-delay: 120ms;
+    }
+
+    footer {
+      animation: fadeSlideUp 900ms ease both;
+      animation-delay: 180ms;
+    }
+
+    figure,
+    .box,
+    #mini-panorama {
+      animation: softZoom 800ms ease both;
+    }
+
+    .pressable {
+      transition: transform 180ms ease, box-shadow 180ms ease;
+    }
+
+    .pressable:active {
+      transform: scale(0.97);
+    }
+
+    body.menu-open {
+      overflow: hidden;
+    }
+
+    .side-menu {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 280px;
+      height: 100vh;
+      padding: 110px 24px 24px;
+      background: #f7f1e8;
+      border-right: 1px solid rgba(180, 83, 9, 0.25);
+      box-shadow: 20px 0 50px rgba(120, 53, 15, 0.15);
+      transform: translateX(-100%);
+      transition: transform 350ms ease;
+      z-index: 48;
+    }
+
+    .side-menu.open {
+      transform: translateX(0);
+    }
+
+    .menu-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(24, 24, 27, 0);
+      pointer-events: none;
+      transition: background 350ms ease;
+      z-index: 40;
+    }
+
+    .menu-backdrop.open {
+      background: rgba(24, 24, 27, 0.25);
+      pointer-events: auto;
+    }
+
+    .menu-link {
+      display: block;
+      padding: 14px 16px;
+      border-radius: 14px;
+      font-weight: 600;
+      color: #3f3f46;
+      transition: 250ms ease;
+    }
+
+    .menu-link:hover {
+      background: #fef3c7;
+      color: #92400e;
+      transform: translateX(4px);
+    }
+
+    .content h2 {
+      font-size: 2rem;
+      font-weight: 800;
+      color: #92400e;
+      border-bottom: 4px solid #b45309;
+      padding-bottom: 10px;
+      margin-top: 45px;
+      margin-bottom: 18px;
+      letter-spacing: 0.5px;
+    }
+
+    .content h3 {
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: #b45309;
+      border-left: 6px solid #b45309;
+      padding-left: 14px;
+      margin-top: 30px;
+      margin-bottom: 12px;
+    }
+
+    .content h4 {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: #78350f;
+      margin-top: 22px;
+      margin-bottom: 8px;
+    }
+
+    .content p {
+      font-size: 1.08rem;
+      line-height: 1.9;
+      margin-bottom: 16px;
+      color: #27272a;
+      text-align: justify;
+    }
+
+    .content ul {
+      margin-left: 24px;
+      margin-bottom: 18px;
+      list-style-type: disc;
+    }
+
+    .content li {
+      font-size: 1.05rem;
+      line-height: 1.8;
+    }
+
+    .box {
+      background: #fef3c7;
+      border: 1px solid #f59e0b;
+      border-left: 6px solid #b45309;
+      padding: 18px;
+      border-radius: 14px;
+      margin: 18px 0;
+      color: #451a03;
+    }
+
+    figure {
+      margin: 25px 0;
+    }
+
+    figure img {
+      width: 100%;
+      border-radius: 18px;
+      border: 1px solid #f3d19c;
+      box-shadow: 0 16px 35px rgba(120, 53, 15, 0.12);
+      transition: transform 350ms ease, box-shadow 350ms ease;
+    }
+
+    figure img:hover {
+      transform: scale(1.015);
+      box-shadow: 0 20px 45px rgba(120, 53, 15, 0.2);
+    }
+
+    figcaption {
+      text-align: center;
+      font-size: 0.95rem;
+      color: #92400e;
+      margin-top: 10px;
+      font-style: italic;
+    }
+
+    #mini-panorama {
+      width: 100%;
+      height: 450px;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid #f3d19c;
+      box-shadow: 0 16px 35px rgba(120, 53, 15, 0.12);
+    }
+
+    @media (max-width: 640px) {
+      .content h2 {
+        font-size: 1.55rem;
+      }
+
+      .content h3 {
+        font-size: 1.25rem;
+      }
+
+      .content p {
+        font-size: 1rem;
+      }
+
+      #mini-panorama {
+        height: 320px;
+      }
+    }
+  </style>
+</head>
+
+<body class="bg-[#f7f1e8] text-zinc-800 antialiased page-transition">
+
+<header class="sticky top-0 z-50 bg-[#f7f1e8]/95 backdrop-blur-md border-b border-amber-200">
+  <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
+
+    <div class="flex items-center gap-4">
+      <button 
+        id="menuBtn" 
+        type="button"
+        class="pressable inline-flex h-12 w-12 items-center justify-center rounded-xl border border-amber-200 bg-white/80 text-zinc-800 shadow-sm hover:bg-amber-100 transition relative z-50"
+        aria-label="Buka menu"
+      >
+        <span id="menuIcon" class="text-3xl leading-none">☰</span>
+      </button>
+
+      <div>
+        <h1 class="text-lg sm:text-xl font-bold text-zinc-900">Rumah Adat Jeneponto</h1>
+        <p class="text-xs tracking-[0.25em] text-amber-700">Benteng Somba Opu</p>
+      </div>
+    </div>
+
+    <img src="assets/images/logo.png" alt="Logo" class="h-12 w-12 object-contain">
+  </div>
+</header>
+
+<div id="menuBackdrop" class="menu-backdrop"></div>
+
+<aside id="mobileMenu" class="side-menu">
+  <nav class="flex flex-col gap-3 text-sm">
+    <a href="index.html" class="menu-link">Beranda</a>
+    <a href="vtour.html" class="menu-link">Tur Virtual</a>
+    <a href="article.html" class="menu-link">Artikel Matematika</a>
+    <a href="projectivegeometri.html" class="menu-link">Projective Geometry</a>
+    <a href="3dmodel.html" class="menu-link">3D Desain</a>
+    <a href="videodrone.html" class="menu-link">Video Drone</a>
+  </nav>
+</aside>
+
+<main class="max-w-5xl mx-auto px-6 py-12 content">
+
+  <section class="text-center mb-14">
+    <p class="inline-flex items-center justify-center rounded-full border border-amber-500 px-5 py-2 text-sm md:text-base font-semibold tracking-[0.25em] text-amber-800 mb-6 text-center">
+      ETNOMATEMATIKA RUMAH ADAT JENEPONTO
+    </p>
+
+    <h1 class="text-4xl md:text-6xl font-extrabold text-amber-900 leading-tight mb-6">
+      Aspek Matematika dalam Rumah Adat Jeneponto
+    </h1>
+
+    <p class="text-lg md:text-xl text-amber-800 max-w-4xl mx-auto leading-relaxed text-center">
+      Mempelajari keterkaitan antara etnomatematika dan arsitektur pada Rumah Adat Jeneponto.
+    </p>
+  </section>
+
+  <h3>Contoh Panorama 360°</h3>
+  <p>Memutar panorama berikut membantu memvisualisasikan bagaimana tampak depan Rumah Adat Jeneponto beserta lingkungan sekitarnya.</p>
+  <div id="mini-panorama"></div>
+
+  <h2>1. Pendahuluan</h2>
+
+  <p>Rumah adat di Kabupaten Jeneponto, Sulawesi Selatan, merupakan salah satu bentuk warisan budaya yang tidak hanya mencerminkan identitas sosial masyarakat, tetapi juga mengandung nilai-nilai ilmiah, termasuk matematika. Dalam kajian etnomatematika, rumah adat dapat dipahami sebagai representasi bagaimana masyarakat tradisional mengintegrasikan konsep-konsep matematika dalam kehidupan sehari-hari (Putra, 2022).</p>
+
+  <p>Penggunaan satuan ukuran tradisional dalam pembangunan rumah menunjukkan adanya sistem pengukuran lokal yang berkembang secara turun-temurun (Setia et al., 2022). Konsep-konsep ini menjadi bukti bahwa matematika tidak hanya berkembang secara formal di lingkungan akademik, tetapi juga hidup dan berkembang dalam budaya masyarakat.</p>
+
+  <p>Dengan demikian, rumah adat Jeneponto tidak hanya berfungsi sebagai tempat tinggal, tetapi juga sebagai sumber belajar kontekstual yang dapat digunakan untuk memahami konsep matematika secara lebih nyata (Assidiqi, 2024). Integrasi antara budaya dan matematika ini diharapkan dapat meningkatkan pemahaman siswa terhadap matematika sekaligus menumbuhkan apresiasi terhadap kearifan lokal.</p>
+
+  <figure>
+    <img src="assets/images/01.jpg" alt="Rumah adat Jeneponto" />
+    <figcaption>Rumah adat Jeneponto sebagai sumber belajar etnomatematika.</figcaption>
+  </figure>
+
+  <h2>2. Aspek Geometri dalam Desain Rumah Adat Jeneponto</h2>
+
+  <h3>2.A Konsep 1: Tiang – Bentuk Balok</h3>
+
+  <p>Tiang penopang utama pada rumah Jeneponto berbentuk balok. Secara matematis, luas permukaan dan volume balok dapat dinyatakan dengan rumus berikut:</p>
+
+  <div class="box">
+    <p><strong>1. Volume balok</strong></p>
+    <p>$$V = p \times l \times t$$</p>
+
+    <p><strong>2. Luas Permukaan Balok</strong></p>
+    <p>$$L = 2(pl + pt + lt)$$</p>
+  </div>
+
+  <p>Sebuah tiang rumah adat Jeneponto berbentuk balok memiliki ukuran sebagai berikut:</p>
+  <ul>
+    <li>panjang = 15 cm</li>
+    <li>lebar = 10 cm</li>
+    <li>tinggi = 200 cm</li>
+  </ul>
+
+  <div class="box">
+    <p><strong>Penyelesaian:</strong></p>
+    <p>$$L = 2((15 \times 10) + (15 \times 200) + (10 \times 200))$$</p>
+    <p>$$L = 2(150 + 3000 + 2000)$$</p>
+    <p>$$L = 2(5150) = 10300 \text{ cm}^2$$</p>
+    <p><strong>Jadi, luas permukaan tiang = 10.300 cm²</strong></p>
+  </div>
+
+  <figure>
+    <img src="assets/images/02.jpg" alt="Visualisasi tiang Jeneponto yang menerapkan konsep bentuk balok" />
+    <figcaption>Visualisasi tiang Jeneponto yang menerapkan konsep bentuk balok.</figcaption>
+  </figure>
+
+  <h3>2.B Konsep 2: Geometri Trapesium</h3>
+
+  <p>Tangga pada rumah adat Jeneponto memiliki bentuk yang khas dan mengandung konsep matematika, khususnya geometri, simetri, dan keseimbangan.</p>
+
+  <ul>
+    <li>Bentuk trapesium dalam desain tangga</li>
+    <li>Simetri kiri-kanan</li>
+    <li>Keseimbangan struktur</li>
+    <li>Pola keteraturan</li>
+  </ul>
+
+  <p>Hal ini membuktikan bahwa masyarakat Jeneponto telah menerapkan konsep matematika secara alami dalam arsitektur tradisional mereka.</p>
+
+  <figure>
+    <img src="assets/images/03.jpg" alt="Tangga utama rumah adat Jeneponto yang menunjukkan prinsip geometri trapesium" />
+    <figcaption>Tangga utama rumah adat Jeneponto yang menunjukkan prinsip geometri trapesium.</figcaption>
+  </figure>
+
+  <div class="box">
+    <p><strong>Rumus Trapesium</strong></p>
+    <p>$$L = \frac{1}{2} \times (a + b) \times t$$</p>
+
+    <p><strong>Keterangan:</strong></p>
+    <ul>
+      <li><strong>a</strong> = sisi atas</li>
+      <li><strong>b</strong> = sisi bawah</li>
+      <li><strong>t</strong> = tinggi trapesium</li>
+    </ul>
+
+    <p><strong>Contoh Soal</strong></p>
+    <p>Diketahui:</p>
+    <ul>
+      <li>sisi atas = 3 m</li>
+      <li>sisi bawah = 7 m</li>
+      <li>tinggi = 4 m</li>
+    </ul>
+
+    <p>$$L = \frac{1}{2} \times (3 + 7) \times 4$$</p>
+    <p>$$L = \frac{1}{2} \times 10 \times 4 = 20 \text{ m}^2$$</p>
+    <p><strong>Jadi, luas tangga = 20 m²</strong></p>
+  </div>
+
+  <h3>2.C Konsep 3: Geometri Bangun Datar</h3>
+
+  <p>Pada bagian atap, bentuk yang terlihat adalah segitiga, yang merupakan bangun geometri dasar dengan sifat kokoh dan stabil. Dalam kajian etnomatematika, bentuk atap rumah adat sering kali mengandung konsep bangun datar, sudut, dan garis yang digunakan dalam konstruksi bangunan (Rismayani, 2022).</p>
+
+  <figure>
+    <img src="assets/images/04.jpg" alt="Visualisasi atap rumah adat Jeneponto yang menerapkan konsep geometri segitiga" />
+    <figcaption>Visualisasi atap rumah adat Jeneponto yang menerapkan konsep geometri segitiga.</figcaption>
+  </figure>
+
+  <div class="box">
+    <p><strong>Rumus Luas Segitiga</strong></p>
+    <p>$$L = \frac{1}{2} \times a \times t$$</p>
+
+    <p><strong>Keterangan:</strong></p>
+    <ul>
+      <li><strong>a</strong> = alas</li>
+      <li><strong>t</strong> = tinggi</li>
+    </ul>
+
+    <p><strong>Contoh Soal</strong></p>
+    <p>Diketahui atap segitiga dengan:</p>
+    <ul>
+      <li>alas = 10 m</li>
+      <li>tinggi = 6 m</li>
+    </ul>
+
+    <p>$$L = \frac{1}{2} \times 10 \times 6 = 30 \text{ m}^2$$</p>
+    <p><strong>Jadi, luas atap = 30 m²</strong></p>
+  </div>
+
+  <h2>3. Kesimpulan</h2>
+
+  <p>Berdasarkan analisis etnomatematika pada rumah adat Jeneponto, terlihat bahwa unsur-unsur bangunan seperti tiang, tangga, dan atap mengandung konsep matematika yang terintegrasi dalam budaya masyarakat. Tiang rumah yang tersusun secara teratur menunjukkan adanya konsep pola, jarak, dan keseimbangan, yang berfungsi menjaga kestabilan bangunan. Tangga rumah yang berbentuk trapesium mencerminkan penerapan konsep geometri, simetri, dan proporsi, sehingga memberikan kenyamanan dan keamanan saat digunakan. Sementara itu, atap yang berbentuk segitiga menunjukkan konsep keseimbangan, kekuatan struktur, dan kemiringan (gradien) yang berfungsi untuk menopang beban serta menyesuaikan dengan kondisi lingkungan.</p>
+
+  <p>Secara keseluruhan, rumah adat Jeneponto tidak hanya memiliki nilai budaya, tetapi juga mencerminkan penerapan konsep matematika seperti bangun datar, simetri, pola, dan keseimbangan. Hal ini menunjukkan bahwa masyarakat secara tidak langsung telah mengaplikasikan prinsip matematika dalam kehidupan sehari-hari, sehingga rumah adat dapat dijadikan sebagai sumber pembelajaran matematika berbasis budaya (etnomatematika).</p>
+
+  <h2>4. Daftar Pustaka</h2>
+  <ul>
+    <li>Assidiqi, H. (2024). Etnomatematika Rumah Adat Betang Suku Dayak Kalimantan Tengah. 12(2), 321–335.</li>
+    <li>Putra, A. (2022). Jurnal Riset Pembelajaran Matematika SYSTEMATIC LITERATURE REVIEW : ETNOMATEMATIKA. 4(April), 5–12.</li>
+    <li>Rismayani. (2022). ETNOMATEMATIKA: EKSPLORASI KONSEP GEOMETRI DALAM KONSTRUKSI RUMAH ADAT BUTON SEBAGAI BAHAN PEMBELAJARAN MATEMATIKA SEKOLAH DASAR. 1(1), 15–23.</li>
+    <li>Setia, V., Satria, D., & Padmasari, E. (2022). Eksplorasi Etnomatematika pada Rumah Adat Tradisional Bubungan Tinggi Kalimantan Selatan. 5, 262–271.</li>
+  </ul>
+</main>
+
+<footer class="mt-20 bg-zinc-900 text-zinc-300">
+  <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 py-8 flex flex-col md:flex-row justify-between gap-3 text-sm">
+    <p>© 2025 · Aspek Matematika Rumah Adat Jeneponto</p>
+    <p>
+      <a
+        href="https://rifanarrifki1179-dev.github.io/benteng_somba_opu/"
+        target="_blank"
+        class="text-amber-400 hover:text-amber-300 underline underline-offset-4 transition"
+      >
+        Benteng Somba Opu
+      </a>
+    </p>
+  </div>
+</footer>
+
+<div id="pageOverlay" class="page-overlay"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/pannellum@2.5.6/build/pannellum.js"></script>
+
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const body = document.body;
+    const overlay = document.getElementById("pageOverlay");
+    const menuBtn = document.getElementById("menuBtn");
+    const menuIcon = document.getElementById("menuIcon");
+    const mobileMenu = document.getElementById("mobileMenu");
+    const menuBackdrop = document.getElementById("menuBackdrop");
+
+    if (menuBtn && mobileMenu && menuIcon && menuBackdrop) {
+      menuBtn.addEventListener("click", (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+
+        mobileMenu.classList.toggle("open");
+        menuBackdrop.classList.toggle("open");
+        body.classList.toggle("menu-open");
+
+        menuIcon.textContent = mobileMenu.classList.contains("open") ? "×" : "☰";
+      });
+
+      menuBackdrop.addEventListener("click", () => {
+        mobileMenu.classList.remove("open");
+        menuBackdrop.classList.remove("open");
+        body.classList.remove("menu-open");
+        menuIcon.textContent = "☰";
+      });
+    }
+
+    const links = document.querySelectorAll('a[href]:not([href^="#"]):not([target="_blank"])');
+
+    links.forEach(link => {
+      link.addEventListener("click", function (e) {
+        const href = this.getAttribute("href");
+        if (!href || href.startsWith("javascript:")) return;
+
+        e.preventDefault();
+
+        body.classList.add("is-leaving");
+        if (overlay) overlay.classList.add("is-active");
+
+        setTimeout(() => {
+          window.location.href = href;
+        }, 420);
+      });
+    });
+
+    window.addEventListener("pageshow", () => {
+      body.classList.remove("is-leaving");
+      body.classList.remove("menu-open");
+      if (overlay) overlay.classList.remove("is-active");
+    });
+
+    pannellum.viewer("mini-panorama", {
+      type: "equirectangular",
+      panorama: "assets/360_images/01.jpg",
+      autoLoad: true,
+      showZoomCtrl: false,
+      compass: false,
+      hfov: 110,
+      pitch: 0,
+      yaw: 0
+    });
+  });
+</script>
+
+</body>
+</html>
